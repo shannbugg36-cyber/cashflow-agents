@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CashFlow Agents — Sales Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #020617; color: #fff; scroll-behavior: smooth; }
+    
+    .slide {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    
+    h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; }
+    h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
+    h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.75rem; }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .subtitle { font-size: 1.25rem; color: #94a3b8; line-height: 1.6; max-width: 700px; }
+    
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #fff; padding: 1rem 2rem; border-radius: 0.75rem;
+      font-weight: 600; font-size: 1rem; text-decoration: none;
+      transition: all 0.2s; border: none; cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(14,165,233,0.3); }
+    
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+    
+    .card {
+      background: #1e293b; border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 1rem; padding: 1.5rem; transition: all 0.3s;
+    }
+    .card:hover { border-color: rgba(14,165,233,0.3); transform: translateY(-4px); }
+    .card .icon { font-size: 2rem; margin-bottom: 1rem; }
+    .card p { color: #94a3b8; font-size: 0.95rem; line-height: 1.5; }
+    
+    .pill {
+      display: inline-block; padding: 0.4rem 1rem;
+      background: rgba(14,165,233,0.1); border: 1px solid rgba(14,165,233,0.2);
+      border-radius: 2rem; font-size: 0.85rem; color: #0ea5e9; margin-bottom: 1rem;
+    }
+    
+    .pricing-card {
+      background: #1e293b; border-radius: 1rem; padding: 2rem;
+      border: 1px solid rgba(255,255,255,0.05); text-align: center;
+    }
+    .pricing-card.featured {
+      background: linear-gradient(180deg, #1e293b, #0f172a);
+      border: 2px solid rgba(14,165,233,0.4);
+      transform: scale(1.05);
+      position: relative;
+    }
+    .pricing-card .price { font-size: 3rem; font-weight: 800; margin: 1rem 0; }
+    .pricing-card .price span { font-size: 1rem; font-weight: 400; color: #64748b; }
+    .pricing-card ul { list-style: none; margin: 1.5rem 0; text-align: left; }
+    .pricing-card ul li { padding: 0.5rem 0; color: #94a3b8; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
+    .pricing-card ul li::before { content: "✓"; color: #0ea5e9; font-weight: bold; }
+    
+    .popular-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      padding: 0.3rem 1.2rem; border-radius: 2rem; font-size: 0.8rem; font-weight: 700;
+    }
+    
+    .step { text-align: center; }
+    .step .number {
+      width: 3rem; height: 3rem; border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.25rem; margin: 0 auto 1rem;
+    }
+    
+    .nav-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center;
+      background: rgba(2,6,23,0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; }
+    .brand span { color: #0ea5e9; }
+    
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-links a { color: #94a3b8; text-decoration: none; font-size: 0.9rem; transition: color 0.2s; cursor: pointer; }
+    .nav-links a:hover { color: #fff; }
+    
+    .footer { text-align: center; padding: 3rem; color: #475569; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.05); }
+    
+    @media (max-width: 768px) {
+      h1 { font-size: 2.25rem; }
+      h2 { font-size: 1.75rem; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .pricing-card.featured { transform: none; }
+      .slide { padding: 6rem 1.5rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav-bar">
+    <div class="brand">CashFlow <span>Agents</span></div>
+    <div class="nav-links">
+      <a href="#problem">Problem</a>
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#cta" style="background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;padding:0.5rem 1.2rem;border-radius:0.5rem;font-weight:600;">Book a Demo</a>
+    </div>
+  </nav>
+
+  <!-- Slide 1: Hero -->
+  <div class="slide" id="hero">
+    <div class="slide-content">
+      <div class="pill">AI Sales Agents — Now Available</div>
+      <h1>AI Sales Agents That<br><span class="gradient-text">Close Deals While You Sleep</span></h1>
+      <p class="subtitle">10x cheaper than an SDR. Always on. Never drops a lead. Deploy custom AI agents that handle the full outbound pipeline — prospecting, outreach, follow-ups, and meeting booking.</p>
+      <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="#cta" class="btn">Book a Demo →</a>
+        <a href="#features" style="color:#94a3b8; text-decoration:none; padding:1rem 2rem; border:1px solid rgba(255,255,255,0.1); border-radius:0.75rem; font-weight:500;">See How It Works</a>
+      </div>
+      <div style="margin-top: 4rem; display: flex; gap: 2rem; opacity: 0.3; justify-content: center; flex-wrap: wrap;">
+        <span style="font-weight:700;font-size:1.2rem;">SaaS Co</span>
+        <span style="font-weight:700;font-size:1.2rem;">TechFlow</span>
+        <span style="font-weight:700;font-size:1.2rem;">DataPulse</span>
+        <span style="font-weight:700;font-size:1.2rem;">GrowthLab</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2: Problem / Solution -->
+  <div class="slide" id="problem" style="background: radial-gradient(ellipse at top, rgba(14,165,233,0.05), transparent);">
+    <div class="slide-content">
+      <h2>The Math Is Simple</h2>
+      <div class="grid-2" style="margin-top: 3rem;">
+        <div class="card" style="border-color: rgba(239,68,68,0.2);">
+          <div class="icon">😫</div>
+          <h3 style="color: #f87171;">Traditional SDR Team</h3>
+          <p style="font-size: 2rem; font-weight: 800; margin: 1rem 0; color: #f87171;">$80k+<span style="font-size:1rem;color:#64748b;font-weight:400;"> /yr per SDR</span></p>
+          <ul style="list-style:none;margin-top:1rem;">
+            <li style="padding:0.3rem 0;color:#94a3b8;">❌ Limited to business hours</li>
+            <li style="padding:0.3rem 0;color:#94a3b8;">❌ Inconsistent follow-ups</li>
+            <li style="padding:0.3rem 0;color:#94a3b8;">❌ Lead leakage & burnout</li>
+            <li style="padding:0.3rem 0;color:#94a3b8;">❌ 3-6 months to ramp</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color: rgba(14,165,233,0.3); background: linear-gradient(180deg, #1e293b, #0f172a);">
+          <div class="icon">🤖</div>
+          <h3 style="color: #0ea5e9;">CashFlow AI Agent</h3>
+          <p style="font-size: 2rem; font-weight: 800; margin: 1rem 0; color: #0ea5e9;">$2k<span style="font-size:1rem;color:#64748b;font-weight:400;"> /mo per agent</span></p>
+          <ul style="list-style:none;margin-top:1rem;">
+            <li style="padding:0.3rem 0;color:#94a3b8;">✅ 24/7 always-on operation</li>
+            <li style="padding:0.3rem 0;color:#94a3b8;">✅ Perfect follow-up cadence</li>
+            <li style="padding:0.3rem 0;color:#94a3b8;">✅ Never drops a lead</li>
+            <li style="padding:0.3rem 0;color:#94a3b8;">✅ Instant deployment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3: Features - 4 Pillars -->
+  <div class="slide" id="features">
+    <div class="slide-content">
+      <h2>The Complete Outbound Engine</h2>
+      <p class="subtitle">Four pillars power your pipeline. One AI agent handles it all.</p>
+      <div class="grid-4">
+        <div class="card">
+          <div class="icon">🎯</div>
+          <h3>Prospecting</h3>
+          <p>AI researches your ICP, identifies decision-makers, and builds targeted lead lists from public data. 10,000+ prospects per week.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📬</div>
+          <h3>Multi-Channel Outreach</h3>
+          <p>Orchestrate personalized sequences across email, LinkedIn, and SMS. Right message, right channel, right time.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🔄</div>
+          <h3>Smart Follow-Ups</h3>
+          <p>AI follows up at optimal intervals, re-engages cold prospects, and adjusts messaging based on engagement signals.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📅</div>
+          <h3>Meeting Booking</h3>
+          <p>Handles scheduling, calendar invites, reminders, and CRM sync. Prospects book in minutes, not days.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 4: How It Works -->
+  <div class="slide" id="how" style="background: radial-gradient(ellipse at center, rgba(99,102,241,0.05), transparent);">
+    <div class="slide-content">
+      <h2 style="text-align:center;">How It Works</h2>
+      <p class="subtitle" style="text-align:center;margin:0 auto;">Three simple steps to deploy your AI sales team.</p>
+      <div class="grid-3" style="margin-top: 4rem;">
+        <div class="step">
+          <div class="number">1</div>
+          <h3>Train Your Agent</h3>
+          <p style="color:#94a3b8;">We learn your ICP, value proposition, and sales playbook. The agent is trained on your ideal customer profile in under an hour.</p>
+        </div>
+        <div class="step">
+          <div class="number">2</div>
+          <h3>Upload Your Leads</h3>
+          <p style="color:#94a3b8;">Connect your CRM or upload a CSV. The agent enriches, deduplicates, and prioritizes every lead automatically.</p>
+        </div>
+        <div class="step">
+          <div class="number">3</div>
+          <h3>Watch It Close</h3>
+          <p style="color:#94a3b8;">Your agent runs 24/7 — prospecting, reaching out, following up, and booking meetings. You just take the calls.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 5: Pricing -->
+  <div class="slide" id="pricing">
+    <div class="slide-content">
+      <h2 style="text-align:center;">Simple, Transparent Pricing</h2>
+      <p class="subtitle" style="text-align:center;margin:0 auto;">One agent replaces an entire SDR team. Scale up or down anytime.</p>
+      <div class="grid-3" style="margin-top: 3rem;">
+        <div class="pricing-card">
+          <h3>Starter</h3>
+          <p style="color:#64748b;font-size:0.9rem;">For teams testing the waters</p>
+          <div class="price">$2k<span>/mo</span></div>
+          <ul>
+            <li>1 AI Sales Agent</li>
+            <li>2 channels (Email + LinkedIn)</li>
+            <li>500 prospects/mo</li>
+            <li>Basic reporting</li>
+            <li>Email support</li>
+          </ul>
+          <p style="color:#64748b;font-size:0.8rem;margin-bottom:1rem;">+ $1.5k one-time setup</p>
+          <a href="#cta" style="display:block;padding:0.8rem;border:1px solid rgba(255,255,255,0.1);border-radius:0.75rem;color:#fff;text-decoration:none;font-weight:500;">Get Started</a>
+        </div>
+        <div class="pricing-card featured">
+          <div class="popular-badge">Most Popular</div>
+          <h3>Growth</h3>
+          <p style="color:#64748b;font-size:0.9rem;">For scaling teams</p>
+          <div class="price"><span class="gradient-text">$3.5k</span><span>/mo</span></div>
+          <ul>
+            <li>2 AI Sales Agents</li>
+            <li>All 3 channels (Email, LinkedIn, SMS)</li>
+            <li>2,000 prospects/mo</li>
+            <li>Advanced analytics</li>
+            <li>Priority support + onboarding</li>
+            <li>CRM integration</li>
+          </ul>
+          <p style="color:#64748b;font-size:0.8rem;margin-bottom:1rem;">+ $2k one-time setup</p>
+          <a href="#cta" style="display:block;padding:0.8rem;background:linear-gradient(135deg,#0ea5e9,#6366f1);border-radius:0.75rem;color:#fff;text-decoration:none;font-weight:600;">Get Started</a>
+        </div>
+        <div class="pricing-card">
+          <h3>Enterprise</h3>
+          <p style="color:#64748b;font-size:0.9rem;">For revenue teams</p>
+          <div class="price">$5k<span>/mo</span></div>
+          <ul>
+            <li>5+ AI Sales Agents</li>
+            <li>All channels + custom integrations</li>
+            <li>Unlimited prospects</li>
+            <li>Dedicated account manager</li>
+            <li>Custom AI training</li>
+            <li>API access & webhooks</li>
+            <li>SLA guarantee</li>
+          </ul>
+          <p style="color:#64748b;font-size:0.8rem;margin-bottom:1rem;">+ $3k one-time setup</p>
+          <a href="#cta" style="display:block;padding:0.8rem;border:1px solid rgba(255,255,255,0.1);border-radius:0.75rem;color:#fff;text-decoration:none;font-weight:500;">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 6: CTA -->
+  <div class="slide" id="cta" style="background: radial-gradient(ellipse at center, rgba(14,165,233,0.08), transparent); text-align:center;">
+    <div class="slide-content">
+      <div style="background:#1e293b;border:1px solid rgba(255,255,255,0.05);border-radius:1.5rem;padding:4rem 2rem;max-width:700px;margin:0 auto;">
+        <h2>Ready to 10x Your Pipeline?</h2>
+        <p class="subtitle" style="margin:1.5rem auto;">Book a 15-minute demo and see how CashFlow Agents can transform your outbound sales. No commitment. No pressure.</p>
+        <a href="https://calendly.com/cashflowagents/demo" target="_blank" class="btn" style="font-size:1.1rem;padding:1.2rem 2.5rem;">
+          📅 Book a Demo
+        </a>
+        <p style="margin-top:1rem;color:#64748b;font-size:0.85rem;">No credit card required · Free onboarding · Cancel anytime</p>
+        <div style="margin-top:2rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.05);">
+          <p style="color:#64748b;font-size:0.9rem;">Prefer email?</p>
+          <a href="mailto:hello@cashflowagents.ai" style="color:#0ea5e9;text-decoration:none;font-weight:500;">hello@cashflowagents.ai</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p style="font-weight:600;margin-bottom:0.5rem;">CashFlow <span style="color:#0ea5e9;">Agents</span></p>
+    <p>© 2026 CashFlow Agents. All rights reserved.</p>
+    <p style="margin-top:0.5rem;">
+      <a href="#" style="color:#475569;text-decoration:none;">Privacy</a> · 
+      <a href="#" style="color:#475569;text-decoration:none;">Terms</a> · 
+      <a href="mailto:hello@cashflowagents.ai" style="color:#475569;text-decoration:none;">Contact</a>
+    </p>
+  </div>
+</body>
+</html>
